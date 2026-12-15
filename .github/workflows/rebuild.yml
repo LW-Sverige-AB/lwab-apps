@@ -1,0 +1,48 @@
+# Rebuild and sign the index whenever a package arrives in pool/ (or by hand).
+# One rebuild at a time, so two apps publishing together can't overwrite each other:
+# each rebuild reads everything in pool/ at that moment.
+#
+# Secret: APT_GPG_PRIVATE_KEY (the signing key, ASCII armored). Without it nothing is
+# published: the PCs only accept a signed index.
+name: Rebuild index
+on:
+  push:
+    branches: [main]
+    paths: ["pool/**", "archive-package/**", "scripts/**", ".github/workflows/rebuild.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rebuild-index
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Import signing key
+        env:
+          KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then echo "The secret APT_GPG_PRIVATE_KEY is missing; nothing published." >&2; exit 1; fi
+          echo "$KEY" | gpg --batch --import
+          echo "GPG_KEY_ID=$(gpg --list-secret-keys --with-colons | awk -F: '/^sec/ {print $5; exit}')" >> "$GITHUB_ENV"
+      - name: Build the shared update-source package (when its version is new)
+        run: bash scripts/build-archive-package.sh
+      - name: Rebuild the index for every app
+        run: bash scripts/make-index.sh
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          touch .nojekyll
+          git add -A
+          git commit -q -m "Rebuild index" || { echo "Nothing changed."; exit 0; }
+          # a package may have arrived meanwhile: its own rebuild (queued) covers it
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:main && exit 0
+            git pull -q --rebase origin main
+          done
+          exit 1
