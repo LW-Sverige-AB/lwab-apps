@@ -1,0 +1,15 @@
+Package: lwab-apps-archive
+Version: 1.0
+Architecture: all
+Maintainer: LWAB apps <apps@localhost>
+Section: misc
+Priority: optional
+Homepage: https://lw-sverige-ab.github.io/lwab-apps
+Description: Update source and signing key for LWAB apps
+ Lets Software Updater install and update the company's own apps from the
+ shared LWAB apps mirror.
+Filename: pool/main/l/lwab-apps-archive/lwab-apps-archive_1.0_all.deb
+Size: 1268
+MD5sum: 326ddfbe1495541fd90b20252ff909bf
+SHA256: f4b11a9385d4c68379b20fe9413c5e6eabee5bc338b07f15e9495ec2af0d1add
+
