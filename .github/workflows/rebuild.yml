@@ -4,6 +4,10 @@
 #
 # Secret: APT_GPG_PRIVATE_KEY (the signing key, ASCII armored). Without it nothing is
 # published: the PCs only accept a signed index.
+#
+# The website (GitHub Pages, source "GitHub Actions") is published here, once, after the
+# index is signed. Pushes of packages alone don't publish it, so a half-updated site (new
+# package, old index) is never served, and GitHub never cancels one build for the next.
 name: Rebuild index
 on:
   push:
@@ -12,12 +16,17 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
+  id-token: write
 concurrency:
   group: rebuild-index
   cancel-in-progress: false
 jobs:
   rebuild:
     runs-on: ubuntu-22.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,7 +42,7 @@ jobs:
         run: bash scripts/build-archive-package.sh
       - name: Rebuild the index for every app
         run: bash scripts/make-index.sh
-      - name: Publish
+      - name: Keep the index in the repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -46,3 +55,11 @@ jobs:
             git pull -q --rebase origin main
           done
           exit 1
+      - uses: actions/configure-pages@v5
+      - name: Pack the website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Publish the website
+        id: deploy
+        uses: actions/deploy-pages@v4
