@@ -20,10 +20,10 @@ MD5sum: 9f9b8c314e2d299d63eda060188d40a3
 SHA256: a4559ada953ec500cf54a8941d969400896c492e8cf3f4d909693e340593588f
 
 Package: klippa
-Version: 1.1.8
+Version: 1.1.11
 Architecture: amd64
 Maintainer: Klippa <klippa@localhost>
-Installed-Size: 13746
+Installed-Size: 13749
 Depends: lwab-apps-archive, libc6 (>= 2.35), libgcc-s1, libgl1, libegl1, libxkbcommon0, libxkbcommon-x11-0, libx11-6, libxcursor1, libxrandr2, libxi6, libwayland-client0, libwayland-cursor0, libwayland-egl1, xdg-desktop-portal, xdg-utils
 Recommends: xdg-desktop-portal-gnome | xdg-desktop-portal-gtk | xdg-desktop-portal-kde, gstreamer1.0-tools, gstreamer1.0-pipewire, ffmpeg, tesseract-ocr, tesseract-ocr-swe, fonts-dejavu-core
 Section: graphics
@@ -35,10 +35,10 @@ Description: Klippa - skärmklipp för X11 och Wayland
  steg och pixling. Klipp kan kopieras, sparas, fästas ovanpå andra fönster och läsas
  av som text. Skärminspelning till MP4 eller GIF ingår. Fungerar i Wayland (Zorin OS,
  GNOME, KDE) via systemets skärmbildsportal, och i X11.
-Filename: pool/main/k/klippa/klippa_1.1.8_amd64.deb
-Size: 5964986
-MD5sum: 7f542e8325636dc21e5cae40fe9586cb
-SHA256: 7cb8128578b5698e93ee8deaf1e3443e3e163cf5f85d5cb22a4123388bb74107
+Filename: pool/main/k/klippa/klippa_1.1.11_amd64.deb
+Size: 5962004
+MD5sum: d12f4abd1534c80185f7588020c73785
+SHA256: f9f23e8065cd259585dd57e79585aacf1a57a7b6e8afe461499ecfa17fe05bcb
 
 Package: klippa
 Version: 1.1.9
