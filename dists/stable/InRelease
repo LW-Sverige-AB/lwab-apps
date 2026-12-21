@@ -7,17 +7,17 @@ Suite: stable
 Codename: stable
 Architectures: amd64
 Components: main
-Date: Mon, 21 Dec 2026 13:34:25 +0000
+Date: Mon, 21 Dec 2026 13:42:06 +0000
 MD5Sum:
  0009094a358d2d3dbff120207a8aeb06 7316 main/binary-amd64/Packages
- 8275ab079bd2e6b602f5dcf8ed1c0c99 1768 main/binary-amd64/Packages.gz
+ 46342ce625acd2398e3494c45e7bb6dd 1768 main/binary-amd64/Packages.gz
 SHA256:
  699ca382cdb8931b8be52b6fe76082089227157e3f403e94dba2db2a87c8d61f 7316 main/binary-amd64/Packages
- 88469506496ac986e64078ea51df913ab6a6cdd9aba9743bd2bf1a8e845f1be5 1768 main/binary-amd64/Packages.gz
+ 46a49dc2aa225a28aa6e492de39609e5b573d8aa501aa2f645e613e9a221a56b 1768 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYIAB0WIQSidNCyK3Vw1Qjs4Ywy9pCMuHKLyAUCaykq4QAKCRAy9pCMuHKL
-yNF6AQDQ0lhsS6inqCNPKcwZ68jhudhfGh7KLGtHomT5VlsrKQD9H0Kf6dbSqZY2
-mNIc2vYYBj1WAIv9rHFL9ZAvvH6cjAA=
-=FpRp
+iHUEARYIAB0WIQSidNCyK3Vw1Qjs4Ywy9pCMuHKLyAUCayksrgAKCRAy9pCMuHKL
+yJC/AQDbY+9CYgaBrQpVZzaYKlJj+Kg3MiNkDLG9LE7f8lJ7UgEApKsvhY+/t/+T
+90SOLhZzWGJVwmWdorF8DtzayHSNIQk=
+=2JI2
 -----END PGP SIGNATURE-----
